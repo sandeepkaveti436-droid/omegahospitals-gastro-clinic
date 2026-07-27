@@ -1,0 +1,157 @@
+@import url("https://fonts.cdnfonts.com/css/satoshi");
+@import "tailwindcss";
+
+/* Plugins */
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Omega Brand Colors */
+  --omega-primary: #299fb1;
+  --omega-secondary: #ec691f;
+  --omega-accent: #0060aa;
+  --omega-navy: #0f3d56;
+
+  /* System Gray Scale */
+  --omega-gray-50: #f8fafc;
+  --omega-gray-900: #0f172a;
+
+  /* Shadcn / System Variables */
+  --background: #ffffff;
+  --foreground: #0f172a;
+
+  --primary: var(--omega-primary);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--omega-navy);
+  --secondary-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: var(--omega-primary);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0f3d56;
+  --foreground: #f8fafc;
+  --border: #1e293b;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-omega-primary: var(--omega-primary);
+  --color-omega-secondary: var(--omega-secondary);
+  --color-omega-navy: var(--omega-navy);
+
+  --font-satoshi: "Satoshi", sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    font-family: "Satoshi", sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Responsive Typography Implementation */
+  h1,
+  .text-h1 {
+    font-weight: 700;
+    line-height: 1.1;
+    font-size: clamp(36px, 8vw, 60px);
+  }
+
+  .text-hero {
+    font-weight: 700;
+    line-height: 1.1;
+    font-size: clamp(48px, 10vw, 72px);
+  }
+
+  h2,
+  .text-h2 {
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: clamp(30px, 6vw, 48px);
+  }
+
+  h3,
+  .text-h3 {
+    font-weight: 600;
+    font-size: clamp(26px, 5vw, 38px);
+  }
+}
+
+@layer components {
+  /* Container Constraints based on Guidelines */
+  .omega-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .omega-container {
+      max-width: 720px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .omega-container {
+      max-width: 960px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .omega-container {
+      max-width: 1200px;
+    }
+  }
+  @media (min-width: 1440px) {
+    .omega-container {
+      max-width: 1320px;
+    }
+  }
+
+  /* Premium Utility Classes */
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 4s linear infinite;
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+}
+
+/* Trace effect animation logic is handled in the Framer Motion props, 
+   but ensuring the container is correctly masked helps */
+.rounded-2xl {
+  border-radius: 1rem;
+}
