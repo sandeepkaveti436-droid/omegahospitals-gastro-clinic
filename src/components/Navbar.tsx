@@ -33,6 +33,12 @@ const getRoute = (
   if (item === "Breast Clinic") {
     return "https://breast-clinic.vercel.app/";
   }
+  if (item === "Lipedema Clinic") {
+    return "https://lipedemaclinic.vercel.app/";
+  }
+  if (item === "Gastroenterology") {
+    return "https://gastroenterology-clinic.vercel.app/";
+  }
   if (category === "excellence") {
     return `/centre-of-excellence/${slugify(item)}`;
   }
@@ -59,7 +65,7 @@ const HealthCardIcon = ({ className = "" }: { className?: string }) => (
       width="25"
       height="17"
       rx="4.5"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.8"
       fill="none"
     />
@@ -68,18 +74,18 @@ const HealthCardIcon = ({ className = "" }: { className?: string }) => (
       cx="8.5"
       cy="9.5"
       r="3.5"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.2"
       fill="none"
     />
-    <circle cx="8.5" cy="9.5" r="1.2" fill="#1799AC" />
+    <circle cx="8.5" cy="9.5" r="1.2" fill="#299FB1" />
     {/* Content Lines */}
     <line
       x1="14.5"
       y1="7.5"
       x2="22"
       y2="7.5"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -88,7 +94,7 @@ const HealthCardIcon = ({ className = "" }: { className?: string }) => (
       y1="11.5"
       x2="22"
       y2="11.5"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -98,12 +104,12 @@ const HealthCardIcon = ({ className = "" }: { className?: string }) => (
       cy="15.5"
       r="4.5"
       fill="white"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.2"
     />
     <path
       d="M23.5 13.2V17.8M21.2 15.5H25.8"
-      stroke="#1799AC"
+      stroke="#299FB1"
       strokeWidth="1.2"
       strokeLinecap="round"
     />
@@ -253,7 +259,11 @@ const Navbar = () => {
     { name: "Omega Hospitals Bangalore", keyword: "bangalore", url: "#" },
     { name: "Omega Hospitals Pondicherry", keyword: "pondicherry", url: "#" },
     { name: "Omega Hospitals Raipur", keyword: "raipur", url: "#" },
-    { name: "Omega Hospitals Surat", keyword: "surat", url: "#" },
+    {
+      name: "Omega Hospitals Surat",
+      keyword: "surat",
+      url: "https://omegahospitals-surat.vercel.app/",
+    },
     {
       name: "Omega Hospitals Surat (New City Light Road)",
       keyword: "surat-nclr",
@@ -262,7 +272,11 @@ const Navbar = () => {
     { name: "Omega Hospitals Latur", keyword: "latur", url: "#" },
     { name: "Omega Hospitals Jabalpur", keyword: "jabalpur", url: "#" },
     { name: "Omega Hospitals Dehradun", keyword: "dehradun", url: "#" },
-    { name: "Omega Hospitals Yamuna Nagar", keyword: "yamunanagar", url: "#" },
+    {
+      name: "Omega Hospitals Yamuna Nagar",
+      keyword: "yamunanagar",
+      url: "https://omegahospitals-yamunanagar.vercel.app/",
+    },
   ];
 
   // URL matching & back button history recovery (bfcache resolution)
@@ -402,8 +416,8 @@ const Navbar = () => {
               onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
               className={`flex items-center justify-between border rounded-[12px] px-4 py-2 w-[280px] shadow-sm transition-all cursor-pointer ${
                 isCityDropdownOpen
-                  ? "border-teal-500 ring-1 ring-[#1799AC]"
-                  : "border-gray-200 hover:border-[#1799AC]"
+                  ? "border-teal-500 ring-1 ring-[#299FB1]"
+                  : "border-gray-200 hover:border-[#299FB1]"
               }`}
             >
               <span className="text-gray-600 text-sm font-medium truncate pr-2">
@@ -411,7 +425,7 @@ const Navbar = () => {
               </span>
               <ChevronDown
                 size={18}
-                className={`text-[#1799AC] transition-transform duration-200 ${
+                className={`text-[#299FB1] transition-transform duration-200 ${
                   isCityDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -429,9 +443,9 @@ const Navbar = () => {
                       <div
                         key={city.name}
                         onClick={() => handleCitySelect(city.name)}
-                        className={`px-6 py-3 text-sm cursor-pointer hover:bg-gray-50 transition-colors ${
+                        className={`px-6 py-3 text-[16px] cursor-pointer hover:bg-gray-50 transition-colors ${
                           selectedCity === city.name
-                            ? "text-[#1799AC] font-medium bg-teal-50/30"
+                            ? "text-[#299FB1] font-medium bg-teal-50/30"
                             : "text-gray-600"
                         }`}
                       >
@@ -450,7 +464,7 @@ const Navbar = () => {
               Request Callback
             </button>
             <div className="flex overflow-hidden rounded-2xl shadow-lg">
-              <div className="flex items-center gap-3 px-4 py-2 text-white bg-[#1799AC]">
+              <div className="flex items-center gap-3 px-4 py-2 text-white bg-[#299FB1]">
                 <Phone size={16} fill="white" className="rotate-90" />
                 <div className="flex flex-col leading-none">
                   <span className="text-[12px] uppercase font-medium opacity-90">
@@ -497,7 +511,7 @@ const Navbar = () => {
                       />
                     )}
 
-                    {/* Centre of Excellence Dropdown (Removed pt-2 to close the hover gap) */}
+                    {/* Centre of Excellence Dropdown */}
                     <AnimatePresence>
                       {activeMenu === "excellence" &&
                         link.id === "excellence" && (
@@ -514,7 +528,7 @@ const Navbar = () => {
                                     key={group.title}
                                     className="flex flex-col"
                                   >
-                                    <h4 className="text-[11px] font-black uppercase tracking-[0.15em] text-[#1799AC] mb-4 pb-1 border-b border-slate-50">
+                                    <h4 className="text-[12px] font-black uppercase tracking-[0.15em] text-[#299FB1] mb-4 pb-1 border-b border-slate-50">
                                       {group.title}
                                     </h4>
                                     <div className="flex flex-col gap-y-0.5">
@@ -524,7 +538,7 @@ const Navbar = () => {
                                           href={getRoute(item, "excellence")}
                                           className="group/item flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-teal-50/50 transition-all border-l-2 border-transparent hover:border-[#F47633]"
                                         >
-                                          <span className="text-slate-600 group-hover/item:text-[#1799AC] text-[13px] font-medium transition-colors">
+                                          <span className="text-slate-600 group-hover/item:text-[#299FB1] text-[13px] font-medium transition-colors">
                                             {item}
                                           </span>
                                           <ChevronRight
@@ -537,13 +551,13 @@ const Navbar = () => {
                                   </div>
                                 ))}
                               </div>
-                              <div className="h-1 w-full bg-gradient-to-r from-[#1799AC] via-[#F47633] to-[#1799AC] opacity-20" />
+                              <div className="h-1 w-full bg-gradient-to-r from-[#299FB1] via-[#F47633] to-[#299FB1] opacity-20" />
                             </div>
                           </motion.div>
                         )}
                     </AnimatePresence>
 
-                    {/* Our Services Dropdown (Removed pt-2 to close the hover gap) */}
+                    {/* Our Services Dropdown */}
                     <AnimatePresence>
                       {activeMenu === "services" && link.id === "services" && (
                         <motion.div
@@ -557,7 +571,7 @@ const Navbar = () => {
                               <Link
                                 key={item.label}
                                 href={getRoute(item.label, "services")}
-                                className={`px-5 py-3.5 text-[14px] transition-all flex items-center justify-between group/s text-slate-600 hover:bg-slate-50 hover:text-[#1799AC] font-medium`}
+                                className={`px-5 py-3.5 text-[14px] transition-all flex items-center justify-between group/s text-slate-600 hover:bg-slate-50 hover:text-[#299FB1] font-medium`}
                               >
                                 {item.label}
                                 <ChevronRight
@@ -571,7 +585,7 @@ const Navbar = () => {
                       )}
                     </AnimatePresence>
 
-                    {/* Cancer Dropdown (Removed pt-2 to close the hover gap) */}
+                    {/* Cancer Dropdown */}
                     <AnimatePresence>
                       {activeMenu === "cancer" && link.id === "cancer" && (
                         <motion.div
@@ -586,9 +600,9 @@ const Navbar = () => {
                                 <Link
                                   key={item}
                                   href={getRoute(item, "cancer")}
-                                  className="group/item flex items-center justify-between py-2 px-3 rounded-xl hover:bg-teal-50 transition-all border-l-2 border-transparent hover:border-[#1799AC]"
+                                  className="group/item flex items-center justify-between py-2 px-3 rounded-xl hover:bg-teal-50 transition-all border-l-2 border-transparent hover:border-[#299FB1]"
                                 >
-                                  <span className="text-slate-600 group-hover/item:text-[#1799AC] text-[13px] font-medium">
+                                  <span className="text-slate-600 group-hover/item:text-[#299FB1] text-[13px] font-medium">
                                     {item}
                                   </span>
                                   <ChevronRight
@@ -598,7 +612,7 @@ const Navbar = () => {
                                 </Link>
                               ))}
                             </div>
-                            <div className="h-1 w-full bg-[#1799AC] opacity-10" />
+                            <div className="h-1 w-full bg-[#299FB1] opacity-10" />
                           </div>
                         </motion.div>
                       )}
@@ -612,21 +626,21 @@ const Navbar = () => {
               ))}
             </nav>
 
-            {/* --- DESKTOP ACTION ICONS (SEARCH + SHOPPING CART + USER + HEALTH CARD) --- */}
-            <div className="flex items-center gap-5 text-[#1799AC] mr-4">
+            {/* --- DESKTOP ACTION ICONS --- */}
+            <div className="flex items-center gap-5 text-[#299FB1] mr-4">
               <Search
                 size={20}
-                className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+                className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
                 onClick={() => setIsSearchOpen(true)}
               />
               <ShoppingCart
                 size={20}
-                className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+                className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
               />
               <HealthCardIcon />
               <User
                 size={20}
-                className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+                className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
               />
             </div>
           </div>
@@ -654,57 +668,54 @@ const Navbar = () => {
             </div>
           </Link>
 
-          {/* Action Icons aligned on the right */}
-          <div className="flex items-center gap-4 text-[#1799AC]">
+          {/* Action Icons */}
+          <div className="flex items-center gap-4 text-[#299FB1]">
             <Search
               size={24}
-              className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+              className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
               onClick={() => setIsSearchOpen(true)}
             />
             <ShoppingCart
               size={24}
-              className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+              className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
             />
-            {/* Custom Premium ID Card Icon */}
             <HealthCardIcon />
             <User
               size={24}
-              className="cursor-pointer hover:scale-110 transition-transform text-[#1799AC]"
+              className="cursor-pointer hover:scale-110 transition-transform text-[#299FB1]"
             />
 
-            {/* Hamburger Menu inside Teal square box */}
+            {/* Hamburger Menu */}
             <div
               onClick={() => setIsSidebarOpen(true)}
               className="bg-[#fffff] p-2 rounded-[6px] border-[0.65px] cursor-pointer hover:bg-[#158899] transition-all"
             >
-              <Menu size={20} className="text-[#1799AC]" />
+              <Menu size={20} className="text-[#299FB1]" />
             </div>
           </div>
         </div>
 
-        {/* Mobile Row 2 (SIDE-BY-SIDE Buttons) */}
+        {/* Mobile Row 2 */}
         <div className="px-4 py-3 flex items-center justify-between gap-3 border-b border-gray-100">
-          {/* Side-by-side Button Left */}
           <button className="w-1/2 border border-[#F47633] text-[#F47633] py-2.5 px-2 rounded-[12px] font-regular text-[14px] text-center shadow-sm hover:bg-[#F47633] hover:text-white transition-all active:scale-95 truncate">
             Request a Callback
           </button>
 
-          {/* Side-by-side Dropdown Right */}
           <div ref={mobileDropdownRef} className="relative w-1/2">
             <div
               onClick={() => setIsCityDropdownOpen((prev) => !prev)}
               className={`flex items-center justify-between border rounded-[12px] px-3.5 py-2.5 bg-white shadow-sm transition-all cursor-pointer ${
                 isCityDropdownOpen
-                  ? "border-[#1799AC] ring-1 ring-[#1799AC]"
-                  : "border-gray-200 hover:border-[#1799AC]"
+                  ? "border-[#299FB1] ring-1 ring-[#299FB1]"
+                  : "border-gray-200 hover:border-[#299FB1]"
               }`}
             >
-              <span className="text-gray-600 text-[14px] font-regular truncate pr-1">
+              <span className="text-gray-600 text-[16px] font-regular truncate pr-1">
                 {selectedCity}
               </span>
               <ChevronDown
                 size={16}
-                className={`text-[#1799AC] transition-transform duration-200 flex-shrink-0 ${
+                className={`text-[#299FB1] transition-transform duration-200 flex-shrink-0 ${
                   isCityDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -726,9 +737,9 @@ const Navbar = () => {
                           e.stopPropagation();
                           handleCitySelect(city.name);
                         }}
-                        className={`px-5 py-2.5 text-xs cursor-pointer hover:bg-gray-50 transition-colors ${
+                        className={`px-5 py-2.5 text-[16px] cursor-pointer hover:bg-gray-50 transition-colors ${
                           selectedCity === city.name
-                            ? "text-[#1799AC] font-regular bg-teal-50/30"
+                            ? "text-[#299FB1] font-regular bg-teal-50/30"
                             : "text-gray-600"
                         }`}
                       >
@@ -756,10 +767,9 @@ const Navbar = () => {
             className="fixed top-0 left-0 w-full bg-white shadow-xl z-50 border-b border-gray-100 py-6 px-6"
           >
             <div className="max-w-[1400px] mx-auto flex flex-col gap-6">
-              {/* Search input header line */}
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3 flex-1 max-w-[800px] border-b-2 border-gray-100 focus-within:border-[#1799AC] py-2 transition-colors">
-                  <Search size={22} className="text-[#1799AC]" />
+                <div className="flex items-center gap-3 flex-1 max-w-[800px] border-b-2 border-gray-100 focus-within:border-[#299FB1] py-2 transition-colors">
+                  <Search size={22} className="text-[#299FB1]" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -786,9 +796,7 @@ const Navbar = () => {
                 />
               </div>
 
-              {/* Suggestions Panel */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
-                {/* Search Category Suggestion Options */}
                 <div>
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-3">
                     Suggested Search Channels
@@ -802,7 +810,7 @@ const Navbar = () => {
                       }}
                       className="flex items-center gap-4 p-3.5 rounded-2xl hover:bg-teal-50/50 transition-colors border border-transparent hover:border-teal-50"
                     >
-                      <div className="bg-teal-50 p-2.5 rounded-xl text-[#1799AC] flex-shrink-0">
+                      <div className="bg-teal-50 p-2.5 rounded-xl text-[#299FB1] flex-shrink-0">
                         <User size={20} />
                       </div>
                       <div>
@@ -839,7 +847,6 @@ const Navbar = () => {
                   </div>
                 </div>
 
-                {/* Popular specialties chips */}
                 <div className="flex flex-col">
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-3">
                     Popular Specialties & Departments
@@ -863,7 +870,7 @@ const Navbar = () => {
                           setIsSearchOpen(false);
                           setSearchQuery("");
                         }}
-                        className="px-4 py-2 bg-gray-50 hover:bg-teal-50 hover:text-[#1799AC] rounded-full text-sm text-gray-600 transition-all font-medium border border-gray-100 hover:border-teal-100"
+                        className="px-4 py-2 bg-gray-50 hover:bg-teal-50 hover:text-[#299FB1] rounded-full text-sm text-gray-600 transition-all font-medium border border-gray-100 hover:border-teal-100"
                       >
                         {spec}
                       </Link>
@@ -882,7 +889,6 @@ const Navbar = () => {
       <AnimatePresence>
         {isSidebarOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.5 }}
@@ -891,7 +897,6 @@ const Navbar = () => {
               className="fixed inset-0 bg-black z-50 cursor-pointer"
             />
 
-            {/* Slide-out Drawer Panel */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -899,9 +904,8 @@ const Navbar = () => {
               transition={{ type: "tween", duration: 0.3 }}
               className="fixed right-0 top-0 h-full w-[90vw] sm:w-[380px] bg-white shadow-2xl z-50 overflow-y-auto p-6"
             >
-              {/* Drawer header */}
               <div className="flex items-center justify-between border-b pb-4 mb-6">
-                <span className="text-lg font-regular text-[#1799AC]">
+                <span className="text-lg font-regular text-[#299FB1]">
                   Navigation Menu
                 </span>
                 <X
@@ -911,7 +915,6 @@ const Navbar = () => {
                 />
               </div>
 
-              {/* Accordion Cards inside Mobile Drawer */}
               <div className="flex flex-col gap-3">
                 {navLinks.map((link) => {
                   const isExpanded = expandedMenu === link.id;
@@ -921,7 +924,6 @@ const Navbar = () => {
                       key={link.label}
                       className="flex flex-col bg-[#F8F9FA] rounded-[16px] overflow-hidden border border-gray-100/40"
                     >
-                      {/* Trigger Header */}
                       {link.href ? (
                         <Link
                           href={link.href}
@@ -943,15 +945,14 @@ const Navbar = () => {
                           {link.hasDropdown && (
                             <ChevronDown
                               size={18}
-                              className={`text-gray-500 transition-transform duration-250 ${
-                                isExpanded ? "rotate-180 text-[#1799AC]" : ""
+                              className={`text-gray-500 text-[16px] transition-transform duration-250 ${
+                                isExpanded ? "rotate-180 text-[#299FB1]" : ""
                               }`}
                             />
                           )}
                         </div>
                       )}
 
-                      {/* Smooth Framer Motion Collapsible Accordion Content */}
                       <AnimatePresence initial={false}>
                         {link.hasDropdown && isExpanded && (
                           <motion.div
@@ -962,12 +963,11 @@ const Navbar = () => {
                             className="overflow-hidden bg-white border-t border-gray-100"
                           >
                             <div className="p-4 flex flex-col gap-2">
-                              {/* Accordion List - Centre of Excellence */}
                               {link.id === "excellence" && (
                                 <div className="max-h-[300px] overflow-y-auto pr-1 flex flex-col gap-4">
                                   {EXCELLENCE_GROUPS.map((group) => (
                                     <div key={group.title}>
-                                      <div className="text-[12px] font-regular text-[#1799AC] uppercase tracking-wider mb-2">
+                                      <div className="text-[12px] font-regular text-[#299FB1] uppercase tracking-wider mb-2">
                                         {group.title}
                                       </div>
                                       <div className="grid grid-cols-1 gap-1.5 pl-2">
@@ -978,7 +978,7 @@ const Navbar = () => {
                                             onClick={() =>
                                               setIsSidebarOpen(false)
                                             }
-                                            className="text-sm text-gray-600 hover:text-[#1799AC] py-1 transition-colors block"
+                                            className="text-sm text-gray-600 hover:text-[#299FB1] py-1 transition-colors block"
                                           >
                                             {item}
                                           </Link>
@@ -989,7 +989,6 @@ const Navbar = () => {
                                 </div>
                               )}
 
-                              {/* Accordion List - Our Services */}
                               {link.id === "services" && (
                                 <div className="flex flex-col gap-1.5">
                                   {OUR_SERVICES.map((item) => (
@@ -997,7 +996,7 @@ const Navbar = () => {
                                       key={item.label}
                                       href={getRoute(item.label, "services")}
                                       onClick={() => setIsSidebarOpen(false)}
-                                      className="text-sm text-gray-600 hover:text-[#1799AC] py-1.5 border-b border-gray-50 last:border-none transition-colors block"
+                                      className="text-sm text-gray-600 hover:text-[#299FB1] py-1.5 border-b border-gray-50 last:border-none transition-colors block"
                                     >
                                       {item.label}
                                     </Link>
@@ -1005,7 +1004,6 @@ const Navbar = () => {
                                 </div>
                               )}
 
-                              {/* Accordion List - Cancer Types */}
                               {link.id === "cancer" && (
                                 <div className="grid grid-cols-2 gap-2 max-h-[250px] overflow-y-auto pr-1">
                                   {CANCER_TYPES.map((item) => (
@@ -1013,7 +1011,7 @@ const Navbar = () => {
                                       key={item}
                                       href={getRoute(item, "cancer")}
                                       onClick={() => setIsSidebarOpen(false)}
-                                      className="text-[13px] text-gray-600 hover:text-[#1799AC] py-1 transition-colors block"
+                                      className="text-[13px] text-gray-600 hover:text-[#299FB1] py-1 transition-colors block"
                                     >
                                       {item}
                                     </Link>
@@ -1039,7 +1037,7 @@ const Navbar = () => {
 const NavItem = ({ label, hasDropdown = false, active = false }: any) => (
   <div
     className={`group flex items-center gap-1 text-[14px] font-regular transition-all cursor-pointer whitespace-nowrap ${
-      active ? "text-[#1799AC]" : "text-[#2E3D49] hover:text-[#1799AC]"
+      active ? "text-[#299FB1]" : "text-[#2E3D49] hover:text-[#299FB1]"
     }`}
   >
     {label}
@@ -1048,8 +1046,8 @@ const NavItem = ({ label, hasDropdown = false, active = false }: any) => (
         size={14}
         className={`transition-transform duration-300 ${
           active
-            ? "rotate-180 text-[#1799AC]"
-            : "text-gray-400 group-hover:text-[#1799AC]"
+            ? "rotate-180 text-[#299FB1]"
+            : "text-gray-400 group-hover:text-[#299FB1]"
         }`}
       />
     )}
